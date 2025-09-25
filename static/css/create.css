@@ -1,0 +1,161 @@
+/* Create page — dark + yellow theme, consistent with style.css */
+.upload-section {
+  padding: 4rem 0;
+  background: var(--bg);
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+}
+
+.upload-container,
+.upload-card { /* support both old/new markup */
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+.upload-title {
+  text-align: center;
+  margin-bottom: 1.25rem;
+  color: var(--text);
+}
+
+.upload-instructions {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: var(--muted);
+}
+
+/* If you later add Dropzone.js, these styles will blend in; otherwise it's just a styled box */
+.dropzone {
+  border: 2px dashed var(--accent) !important;
+  border-radius: 14px !important;
+  background: rgba(255,255,255,0.02) !important;
+  min-height: 200px !important;
+  padding: 20px !important;
+  cursor: pointer !important;
+}
+.dropzone .dz-message {
+  margin: 2em 0 !important;
+  color: var(--accent) !important;
+  font-size: 1.1rem !important;
+}
+
+/* Buttons */
+.submit-btn {
+  background: var(--accent);
+  color: #111;
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  width: 100%;
+  transition: transform .2s ease, background .2s ease, color .2s ease;
+  box-shadow: 0 6px 18px rgba(244,197,66,.2);
+}
+.submit-btn:hover {
+  transform: translateY(-2px);
+  background: var(--accent-600);
+  color: #fff;
+}
+.submit-btn:disabled {
+  background: #3a3b3f;
+  color: #9a9aa0;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Text area */
+.text-input-container { margin: 1.5rem 0 0; }
+.text-input {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #2a2c31;
+  border-radius: 12px;
+  background-color: #141518;
+  font-size: 1rem;
+  color: #eaeaea;
+  resize: vertical;
+  min-height: 110px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+  font-family: inherit;
+}
+.text-input:hover { border-color: #3a3c42; }
+.text-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .2rem rgba(244,197,66,.15);
+}
+.text-input::placeholder { color: #8c9099; }
+
+/* File inputs */
+#fileInputs { margin-bottom: 12px; }
+.file-input-group {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.file-input {
+  padding: 10px 12px;
+  background: #141518;
+  border: 1px solid #2a2c31;
+  border-radius: 10px;
+  color: #eaeaea;
+}
+.file-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .2rem rgba(244,197,66,.12);
+}
+
+/* Add / Remove buttons */
+.add-file-btn {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background .2s ease, color .2s ease;
+}
+.add-file-btn:hover {
+  background: var(--accent);
+  color: #111;
+}
+
+.remove-file-btn,
+.btn.btn-icon {
+  background: #222327;
+  color: #bbb;
+  border: 1px solid #2a2c31;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  display: inline-grid;
+  place-items: center;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.remove-file-btn:hover,
+.btn.btn-icon:hover {
+  background: #2a2c31;
+  color: #e4e4e4;
+  border-color: #3a3c42;
+}
+.remove-file-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .file-input-group {
+    grid-template-columns: 1fr auto;
+  }
+}

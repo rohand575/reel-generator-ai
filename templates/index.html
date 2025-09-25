@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}AI Reel Generator - Create Amazing Instagram Reels{% endblock %}
+
+{% block content %}
+<!-- HERO (split) -->
+<section class="hero-section py-5 py-lg-6">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <h1 class="hero-title display-5 fw-800 mb-3">
+          Create <span class="text-accent">Amazing Reels</span> with AI
+        </h1>
+        <p class="hero-subtitle lead text-secondary mb-4">
+          Transform your clips into engaging Instagram Reels with smart editing,
+          beat-aware stitching, and on-trend audio automatically.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="/create" class="btn btn-accent btn-lg px-4">Start Creating</a>
+          <a href="/gallery" class="btn btn-outline-light btn-lg px-4">View Gallery</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-media card-soft">
+          <img src="{{ url_for('static', filename='1.jpg') }}" class="w-100 rounded-4" alt="Reel preview">
+          <div class="hero-badge">
+            <i class="fa-solid fa-wand-magic-sparkles me-2"></i> AI Enhanced
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="feature-icon"><i class="fas fa-magic"></i></div>
+          <h3 class="h5 fw-bold">AI-Powered Editing</h3>
+          <p class="text-secondary mb-0">Auto cut, enhance, and pace to the beat—zero timeline stress.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="feature-icon"><i class="fas fa-film"></i></div>
+          <h3 class="h5 fw-bold">Smart Stitching</h3>
+          <p class="text-secondary mb-0">Seamlessly combine multiple clips into scroll-stopping reels.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="feature-icon"><i class="fas fa-music"></i></div>
+          <h3 class="h5 fw-bold">Music Integration</h3>
+          <p class="text-secondary mb-0">Add trending tracks and tasteful SFX in a single click.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section class="showcase-section py-5">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="showcase-title h3 fw-bold m-0">Featured Creations</h2>
+      <a class="link-accent" href="/gallery">See all</a>
+    </div>
+    <div class="image-grid">
+      <img src="{{ url_for('static', filename='1.jpg') }}" alt="Reel Example 1" class="showcase-image">
+      <img src="{{ url_for('static', filename='2.jpg') }}" alt="Reel Example 2" class="showcase-image">
+      <img src="{{ url_for('static', filename='3.jpg') }}" alt="Reel Example 3" class="showcase-image">
+      <img src="{{ url_for('static', filename='4.jpg') }}" alt="Reel Example 4" class="showcase-image">
+      <img src="{{ url_for('static', filename='5.jpg') }}" alt="Reel Example 5" class="showcase-image">
+    </div>
+  </div>
+</section>
+{% endblock %}

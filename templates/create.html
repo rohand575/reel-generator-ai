@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Create Reel - AI Reel Generator{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/create.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="upload-section py-5">
+  <div class="container">
+    <div class="upload-card">
+      <div>
+        <h1 class="h3 fw-bold mb-2">Create Your Reel</h1>
+        <p class="text-secondary mb-4">Upload one or more video files and (optionally) add narration text.</p>
+      </div>
+
+      <form action="/create" method="post" class="dz-fallback" id="myDropzone" enctype="multipart/form-data">
+        <div class="file-area mb-3">
+          <div id="fileInputs" class="d-flex flex-column gap-2">
+            <div class="file-input-group">
+              <input name="file1" type="file" class="form-control file-input" />
+              <input name="uuid" type="hidden" value="{{myid}}">
+              <button type="button" class="btn btn-icon remove-file-btn" onclick="removeFileInput(this)" disabled aria-label="Remove file">&times;</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline-accent add-file-btn" onclick="addFileInput()">+ Add another file</button>
+        </div>
+
+        <div class="mb-4">
+          <label for="textInput" class="form-label">Narration / Voice Text</label>
+          <textarea class="form-control text-input" id="textInput" name="text" rows="4" placeholder="Describe what the voiceover should say..."></textarea>
+        </div>
+
+        <div class="d-flex gap-3">
+          <button type="submit" class="btn btn-accent" id="submitBtn">Create Reel</button>
+          <a href="/gallery" class="btn btn-ghost">View Gallery</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  let fileCounter = 2; // Start from 2 since we already have file1
+
+  function addFileInput() {
+    const fileInputs = document.getElementById('fileInputs');
+    const wrap = document.createElement('div');
+    wrap.className = 'file-input-group';
+    wrap.innerHTML = `
+      <input name="file${fileCounter}" type="file" class="form-control file-input" />
+      <button type="button" class="btn btn-icon remove-file-btn" onclick="removeFileInput(this)" aria-label="Remove file">&times;</button>
+    `;
+    fileInputs.appendChild(wrap);
+    fileCounter++;
+    // enable first remove button once more than 1 input exists
+    [...document.querySelectorAll('.remove-file-btn')].forEach(b => b.disabled = false);
+  }
+
+  function removeFileInput(button) {
+    const group = button.parentElement;
+    group.remove();
+    const buttons = document.querySelectorAll('.remove-file-btn');
+    if (buttons.length === 1) buttons[0].disabled = true;
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery - AI Reel Generator{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h1 class="gallery-title h3 fw-bold mb-4">Reel Gallery</h1>
+    <div class="gallery-grid">
+      <!-- Example reels (replace with dynamic items later) -->
+      {% for img, title, author in [
+        ('1.jpg','Summer Vibes','User123'),
+        ('2.jpg','City Lights','Creator456'),
+        ('3.jpg','Nature\'s Beauty','NatureLover')
+      ] %}
+      <article class="reel-card">
+        <div class="reel-thumb">
+          <img src="{{ url_for('static', filename=img) }}" alt="{{ title }}">
+          <button class="play-overlay" aria-label="Play">
+            <i class="fas fa-play"></i>
+          </button>
+        </div>
+        <div class="reel-info">
+          <h3 class="h6 m-0">{{ title }}</h3>
+          <p class="text-secondary small m-0">By {{ author }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
